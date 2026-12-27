@@ -13,3 +13,6 @@ dist/
 .pytest_cache/
 *.log
 backups/
+*.keystore
+*.jks
+signing-key-info.txt

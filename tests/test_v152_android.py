@@ -64,11 +64,11 @@ class InstallableAppTests(BaseCase):
         self.assertIn("/offline.html", sw)
         self.assertIn("notificationclick", sw)          # notifications still work
 
-    def test_assetlinks_empty_until_configured(self):
+    def test_assetlinks_name_the_app_in_the_folder(self):
         r = self.app.test_client().get("/.well-known/assetlinks.json")
         self.assertEqual(r.status_code, 200)
-        self.assertEqual(r.get_json(), [])
-        self.assertEqual(self.app.test_client().get("/api/health").get_json()["android_app"], "not linked")
+        self.assertEqual(r.get_json()[0]["target"]["package_name"], "com.onrender.akera_zb8q.twa")
+        self.assertTrue(self.app.test_client().get("/api/public/android").get_json()["apk"])
 
     def test_assetlinks_when_configured(self):
         fp = "AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89"

@@ -11,7 +11,7 @@ from .database import close_db, get_db, init_db
 from .security import check_csrf, load_user
 from .services import mailer, push
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 
 def mailer_ready(c):

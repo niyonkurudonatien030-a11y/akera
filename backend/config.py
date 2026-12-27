@@ -9,6 +9,11 @@ ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 
 
+# The Android app in frontend/assets/Akera.apk (public values, not secrets). Change both if the app is signed again with another key.
+ANDROID_PACKAGE = "com.onrender.akera_zb8q.twa"
+ANDROID_FINGERPRINT = "F5:CE:8B:4B:50:2B:F7:92:5C:FD:A6:D7:F3:EA:67:FF:FD:0A:81:C2:14:FC:0D:5D:DA:E8:83:B0:14:CB:BD:05"
+
+
 def _secret_key(data_dir: Path) -> str:
     """Use SECRET_KEY from the environment, else create and reuse a random local key file."""
     env_key = os.getenv("SECRET_KEY", "").strip()
@@ -70,8 +75,8 @@ def load_config(overrides=None) -> dict:
         # 1.5.2 Android app (PWABuilder / Trusted Web Activity): the package ID chosen in PWABuilder and the SHA-256
         # fingerprint(s) of the signing key (comma-separated). They fill /.well-known/assetlinks.json, which lets the
         # APK open Akera full screen without the browser address bar. Not secret.
-        "ANDROID_PACKAGE_NAME": os.getenv("ANDROID_PACKAGE_NAME", "").strip(),
-        "ANDROID_SHA256_FINGERPRINTS": [x.strip().upper() for x in os.getenv("ANDROID_SHA256_FINGERPRINTS", "").split(",") if x.strip()],
+        "ANDROID_PACKAGE_NAME": os.getenv("ANDROID_PACKAGE_NAME", "").strip() or ANDROID_PACKAGE,
+        "ANDROID_SHA256_FINGERPRINTS": [x.strip().upper() for x in (os.getenv("ANDROID_SHA256_FINGERPRINTS", "").strip() or ANDROID_FINGERPRINT).split(",") if x.strip()],
         # Account rules (1.3): document at registration; payment method + document before posting or booking
         "REGISTRATION_DOC_REQUIRED": os.getenv("REGISTRATION_DOC_REQUIRED", "1") != "0",
         "REQUIRE_TRADE_SETUP": os.getenv("REQUIRE_TRADE_SETUP", "1") != "0",
