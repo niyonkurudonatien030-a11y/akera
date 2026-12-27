@@ -1,0 +1,11 @@
+[Unit]
+Description=Akera backup
+
+[Service]
+Type=oneshot
+User=amata
+Group=amata
+WorkingDirectory=/opt/akera/app
+EnvironmentFile=/etc/akera/amata.env
+Environment=BACKUP_DIR=/var/backups/akera BACKUP_ENV_FILE=/etc/akera/amata.env PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/akera/venv/bin/python scripts/backup.py
