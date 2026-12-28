@@ -73,7 +73,7 @@ async function render() {
     const m = hash.match(re);
     if (m) {
       try { await fn(...m.slice(1)); }
-      catch (e) { setHtml(main, html`<div class="card"><h3>Something went wrong</h3><div class="err">${e.message}</div><button class="btn" data-act="reload">Try again</button></div>`); }
+      catch (e) { setHtml(main, html`<div class="card"><h3>Something went wrong</h3><div class="err">${e.message}</div><button class="btn" data-act="reload">Try again</button> <button class="btn ghost" type="button" data-help>Ask Bwiyando AI</button> <a class="btn ghost" href="#/help">Contact the help desk</a></div>`); }
       return;
     }
   }
@@ -164,7 +164,7 @@ function listingFilterDeals(el) { dealFilter = el.dataset.v; render(); }
 async function boot() {
   try { S.user = (await api.get('/auth/me')).user; } catch { return; }
   document.getElementById('shell').classList.remove('hidden');
-  try { await loadCatalog(); } catch (e) { setHtml(main, html`<div class="card"><h3>Something went wrong</h3><div class="err">${e.message}</div><a class="btn" href="/app.html">Try again</a></div>`); return; }
+  try { await loadCatalog(); } catch (e) { setHtml(main, html`<div class="card"><h3>Something went wrong</h3><div class="err">${e.message}</div><a class="btn" href="/app.html">Try again</a> <button class="btn ghost" type="button" data-help>Ask Bwiyando AI</button></div>`); return; }
   // the account's saved language/theme win over this browser's (so they follow the user to a new phone)
   if (S.user.theme && S.user.theme !== document.documentElement.dataset.theme) setTheme(S.user.theme);
   if (S.user.language && S.user.language !== getLang() && !sessionStorage.getItem('as_lang_synced')) {
